@@ -9,3 +9,6 @@ class Employee(models.Model):
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     contact_info = models.CharField(max_length=100)
+
+    class Meta:
+        db_table = 'employees'

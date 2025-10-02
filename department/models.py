@@ -10,3 +10,6 @@ class Department(models.Model):
     description = models.TextField()
 
     organization = models.ForeignKey('organization.Organization', on_delete=models.CASCADE)
+
+    class Meta:
+        db_table = 'departments'

@@ -23,7 +23,7 @@ def filter_allowed_fields(entity_name):
                 org_id = item.get("organization_id")
                 org = org_map.get(org_id)
                 if org and hasattr(org, "config"):
-                    allowed = org.config.get("allowed_fields", {}).get(entity_name)
+                    allowed = org.config.get("allowed_fields").get(entity_name)
                     if allowed:
                         item = {k: v for k, v in item.items() if k in allowed}
                 filtered_data.append(item)

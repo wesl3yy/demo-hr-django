@@ -17,3 +17,6 @@ class UserProfile(models.Model):
     location = models.ForeignKey('location.Location', on_delete=models.CASCADE)
     position = models.ForeignKey('position.Position', on_delete=models.CASCADE)
     manager = models.ForeignKey('employee.Employee', on_delete=models.CASCADE, null=True, blank=True)
+
+    class Meta:
+        db_table = 'users'

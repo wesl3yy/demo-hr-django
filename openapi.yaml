@@ -16,7 +16,7 @@ paths:
         - name: keyword
           in: query
           description: Keyword to search for
-          required: false
+          required: true
           schema:
             type: string
         - name: page
@@ -66,7 +66,7 @@ paths:
         - name: keyword
           in: query
           description: Keyword to search for
-          required: false
+          required: true
           schema:
             type: string
         - name: page
@@ -117,7 +117,7 @@ paths:
         - name: keyword
           in: query
           description: Keyword to search for
-          required: false
+          required: true
           schema:
             type: string
         - name: page
@@ -168,7 +168,7 @@ paths:
         - name: keyword
           in: query
           description: Keyword to search for
-          required: false
+          required: true
           schema:
             type: string
         - name: page
@@ -218,7 +218,7 @@ paths:
         - name: keyword
           in: query
           description: Keyword to search for
-          required: false
+          required: true
           schema:
             type: string
         - name: page

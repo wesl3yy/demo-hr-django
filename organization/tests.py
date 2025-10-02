@@ -10,15 +10,15 @@ class LocationSearchViewTests(TestCase):
     def test_department_search_basic(self, mock_search):
         mock_departments = [
             type("Organization", (), {
-                "id": "2467980b-633e-4a4b-aeaf-b6e8025390ab",
-                "name": "dada",
-                "description": "2467980b-633e-4a4b-aeaf-b6e8025390ab",
-                "config": {}
+                "id": "11111111-1111-1111-1111-111111111111",
+                "name": "Organization A",
+                "description": "Technology",
+                "config": {"allowed_fields": {"departments":["name"]}},
             })(),
         ]
         mock_search.return_value = mock_departments
 
-        response = self.client.get("/organization/search/", {"keyword": "HR", "page": 1, "page_size": 2})
+        response = self.client.get("/organization/search/", {"keyword": "A", "page": 1, "page_size": 2})
         self.assertEqual(response.status_code, 200)
 
         json_data = response.json()
@@ -31,3 +31,13 @@ class LocationSearchViewTests(TestCase):
         self.assertEqual(json_data["page_size"], 2)
         self.assertEqual(json_data["page"], 1)
         self.assertEqual(len(json_data["results"]), 1)
+
+    @patch("organization.services.OrganizationService.search_organizations")
+    def test_organization_search_empty(self, mock_search):
+        """Test when no organizations match the keyword"""
+        mock_search.return_value = []
+        response = self.client.get("/organization/search/", {"keyword": "test", "page": 1, "page_size": 5})
+        self.assertEqual(response.status_code, 200)
+        json_data = response.json()
+        self.assertEqual(json_data["total"], 0)
+        self.assertEqual(len(json_data["results"]), 0)

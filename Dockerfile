@@ -1,16 +1,19 @@
 FROM python:3.11-slim
 
-# Install build tools and PostgreSQL headers
-RUN apt-get update && apt-get install -y python3-dev
+RUN apt-get update && apt-get install -y --no-install-recommends \
+	python3-dev build-essential \
+	libpq-dev \
+	netcat-traditional \
+	postgresql-client
+
 
 WORKDIR /app
 
 COPY requirements.txt /app/
-RUN pip install --upgrade pip
 RUN pip install -r requirements.txt
 
 COPY . /app/
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]
+CMD ["sh", "/app/entrypoint.sh"]

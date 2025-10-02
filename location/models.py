@@ -11,3 +11,6 @@ class Location(models.Model):
     city = models.CharField(max_length=255)
 
     organization = models.ForeignKey('organization.Organization', on_delete=models.CASCADE)
+
+    class Meta:
+        db_table = 'locations'

@@ -9,3 +9,5 @@ class Organization(models.Model):
     description = models.TextField()
     config = models.JSONField()
 
+    class Meta:
+        db_table = 'organizations'

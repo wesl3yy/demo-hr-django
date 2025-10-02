@@ -1,6 +1,7 @@
 from django.views import View
 from django.http import JsonResponse
 
+from location.forms import LocationSearchForm
 from location.serializers import LocationSerializer
 from location.services import LocationService
 from utils import filter_allowed_fields, paginate
@@ -15,9 +16,14 @@ class LocationViews(View):
 
     @rate_limit(max_requests=10, window_seconds=60)
     def get(self, request, *args, **kwargs):
-        keyword = request.GET.get("keyword", "").strip()
-        page = int(request.GET.get("page", 1))
-        page_size = int(request.GET.get("page_size", 10))
+        form = LocationSearchForm(request.GET)
+        if not form.is_valid():
+            return JsonResponse({"error": form.errors}, status=400)
+
+        data = form.cleaned_data
+        keyword = data.get("keyword")
+        page = data.get("page", 1)
+        page_size = data.get("page_size", 10)
 
         qs = LocationService.search_location(keyword)
 

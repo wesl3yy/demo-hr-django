@@ -1,6 +1,7 @@
 from django.views import View
 from django.http import JsonResponse
 
+from user.forms import EmployeeSearchForm
 from user.serializers import UserSerializer
 from user.services import UserService
 from utils import filter_allowed_fields, paginate
@@ -15,14 +16,19 @@ class UserSearchView(View):
 
     @rate_limit(max_requests=10, window_seconds=60)
     def get(self, request, *args, **kwargs):
-        keyword = request.GET.get("keyword", "")
-        page = int(request.GET.get("page", 1))
-        page_size = int(request.GET.get("page_size", 10))
+        form = EmployeeSearchForm(query_dict=request.GET)
+        if not form.is_valid():
+            return JsonResponse({"error": form.errors}, status=400)
 
-        location_ids = request.GET.getlist("location_ids")
-        organization_ids = request.GET.getlist("organization_ids")
-        department_ids = request.GET.getlist("department_ids")
-        position_ids = request.GET.getlist("position_ids")
+        data = form.cleaned_data
+        keyword = data.get("keyword").strip()
+        page = data.get("page", 1)
+        page_size = data.get("page_size", 10)
+
+        location_ids = data["location_ids"]
+        organization_ids = data["organization_ids"]
+        department_ids = data["department_ids"]
+        position_ids = data["position_ids"]
 
         qs = UserService.search(
             keyword=keyword,
